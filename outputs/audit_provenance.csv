@@ -1,0 +1,6 @@
+check,count,denominator,data_status
+"Rating rows exactly reproduced by seeded generator, A",789,789,synthetic_input_audit
+"Rating rows exactly reproduced by seeded generator, B",158,158,synthetic_input_audit
+Requirements matching known completion prefixes,740,789,synthetic_input_audit
+Requirements exactly reproduced by legacy template and source text,740,789,synthetic_input_audit
+Ratings violating the full-traceability rule,53,947,synthetic_input_audit

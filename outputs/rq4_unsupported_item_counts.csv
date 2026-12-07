@@ -1,0 +1,3 @@
+condition,n_items,n_unsupported,item_fraction_unsupported,data_status
+baseline,400,191,0.4775,synthetic_input_audit
+grounded,389,41,0.10539845758354756,synthetic_input_audit

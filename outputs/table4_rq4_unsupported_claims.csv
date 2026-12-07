@@ -1,0 +1,2 @@
+outcome,n_paired_records,baseline_mean,grounded_mean,grounded_minus_baseline,data_status
+unsupported,39,0.46923076923076923,0.1056980056980057,-0.3635327635327692,synthetic_input_audit

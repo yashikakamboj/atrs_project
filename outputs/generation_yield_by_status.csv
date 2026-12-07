@@ -1,0 +1,4 @@
+condition,status,n_records,n_requirements,data_status
+baseline,legacy_items_present,40,400,synthetic_input_audit
+grounded,legacy_items_present,39,389,synthetic_input_audit
+grounded,legacy_no_items,1,0,synthetic_input_audit

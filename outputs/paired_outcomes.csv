@@ -1,0 +1,5 @@
+outcome,n_paired_records,baseline_mean,grounded_mean,grounded_minus_baseline,data_status
+clarity,39,1.9410256410256408,2.5142450142450143,0.5732193732193844,synthetic_input_audit
+verifiability,39,1.8564102564102563,2.4960113960113963,0.6396011396011283,synthetic_input_audit
+traceability,39,0.8538461538461538,1.6937321937321939,0.8398860398860513,synthetic_input_audit
+unsupported,39,0.46923076923076923,0.1056980056980057,-0.3635327635327692,synthetic_input_audit

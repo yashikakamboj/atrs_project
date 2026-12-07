@@ -1,0 +1,7 @@
+condition,outcome,n_records,spearman_rho,data_status
+baseline,clarity,40,0.16174778303371087,synthetic_input_audit
+baseline,verifiability,40,0.08633515640518656,synthetic_input_audit
+baseline,traceability,40,-0.010852108253034752,synthetic_input_audit
+grounded,clarity,39,-0.13881933648896885,synthetic_input_audit
+grounded,verifiability,39,0.14057688021807416,synthetic_input_audit
+grounded,traceability,39,0.03854128504693239,synthetic_input_audit

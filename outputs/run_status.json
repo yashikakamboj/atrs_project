@@ -1,0 +1,11 @@
+{
+  "mode": "audit",
+  "status": "AUDIT ONLY. Legacy ratings are simulated and most candidate requirements are template-derived. All plots and tables describe these inputs. P-values and confidence intervals are omitted.",
+  "elapsed_seconds_before_zip": 2.94,
+  "python": "3.14.0",
+  "numpy": "2.4.2",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.10.8",
+  "scikit_learn": "1.9.1"
+}

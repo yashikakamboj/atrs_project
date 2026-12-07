@@ -8,20 +8,21 @@ import pandas as pd
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 
-def get_image_data_uri(filename):
-    """Encode PNG figure as base64 data URI for 100% self-contained offline rendering."""
+def get_figure_data_uri(filename):
+    """Encode PDF (or PNG fallback) figure as base64 data URI for 100% self-contained offline rendering."""
     for folder in ["outputs", "demo_outputs"]:
         p = os.path.join(PROJECT_ROOT, folder, filename)
         if os.path.exists(p):
-            with open(p, "rb") as img_f:
-                b64 = base64.b64encode(img_f.read()).decode("utf-8")
-                return f"data:image/png;base64,{b64}"
+            mime = "application/pdf" if filename.lower().endswith(".pdf") else "image/png"
+            with open(p, "rb") as fig_f:
+                b64 = base64.b64encode(fig_f.read()).decode("utf-8")
+                return f"data:{mime};base64,{b64}"
     return f"outputs/{filename}"
 
-fig1_b64 = get_image_data_uri("fig1_RQ1.png")
-fig2_b64 = get_image_data_uri("fig2_RQ2.png")
-fig3_b64 = get_image_data_uri("fig3_RQ3.png")
-fig4_b64 = get_image_data_uri("fig4_RQ4.png")
+fig1_b64 = get_figure_data_uri("fig1_RQ1.pdf")
+fig2_b64 = get_figure_data_uri("fig2_RQ2.pdf")
+fig3_b64 = get_figure_data_uri("fig3_RQ3.pdf")
+fig4_b64 = get_figure_data_uri("fig4_RQ4.pdf")
 
 rec_df = pd.read_csv(os.path.join(PROJECT_ROOT, "data", "records.csv")).fillna("")
 req_df = pd.read_csv(os.path.join(PROJECT_ROOT, "data", "requirements.csv")).fillna("")
@@ -530,9 +531,11 @@ html_content = f"""<!DOCTYPE html>
       text-align: center;
     }}
 
-    .figure-card img {{
+    .figure-card img,
+    .figure-card embed {{
+      width: 100%;
       max-width: 100%;
-      height: auto;
+      height: 380px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.05);
       background: #ffffff;
@@ -821,24 +824,24 @@ Format as JSON array:
       </div>
 
       <div class="card">
-        <div class="card-title">Publication Figures (300 DPI)</div>
-        <div class="card-subtitle">Generated figures formatted for *Requirements Engineering* (Springer Nature).</div>
+        <div class="card-title">Publication Figures (Vector PDF)</div>
+        <div class="card-subtitle">Generated vector PDF figures formatted for *Requirements Engineering* (Springer Nature).</div>
         <div class="figures-grid">
           <div class="figure-card">
-            <img src="{fig1_b64}" alt="Figure 1: Clarity & Verifiability Boxplots">
-            <div class="figure-caption"><strong>Fig. 1:</strong> Distributions of Clarity (1-3) and Verifiability (1-3) across Baseline vs. Evidence-Grounded conditions (2-panel boxplot with medians and diamond mean markers).</div>
+            <embed src="{fig1_b64}#toolbar=0&navpanes=0&view=FitH" type="application/pdf" title="Figure 1: Clarity & Verifiability Boxplots">
+            <div class="figure-caption"><strong>Fig. 1:</strong> Distributions of Clarity (1-3) and Verifiability (1-3) across Baseline vs. Evidence-Grounded conditions (2-panel boxplot with medians and diamond mean markers). <a href="outputs/fig1_RQ1.pdf" target="_blank" style="color: var(--cyan);">Open PDF</a></div>
           </div>
           <div class="figure-card">
-            <img src="{fig2_b64}" alt="Figure 2: Traceability Tiers">
-            <div class="figure-caption"><strong>Fig. 2:</strong> Proportion of requirements in Tier 0 (No evidence), Tier 1 (Contextual), and Tier 2 (Direct quotation).</div>
+            <embed src="{fig2_b64}#toolbar=0&navpanes=0&view=FitH" type="application/pdf" title="Figure 2: Traceability Tiers">
+            <div class="figure-caption"><strong>Fig. 2:</strong> Proportion of requirements in Tier 0 (No evidence), Tier 1 (Contextual), and Tier 2 (Direct quotation). <a href="outputs/fig2_RQ2.pdf" target="_blank" style="color: var(--cyan);">Open PDF</a></div>
           </div>
           <div class="figure-card">
-            <img src="{fig3_b64}" alt="Figure 3: Completeness Correlation">
-            <div class="figure-caption"><strong>Fig. 3:</strong> Source record completeness score vs. requirement verifiability across 40 empirical records (Spearman rho = 0.143, p = 0.379).</div>
+            <embed src="{fig3_b64}#toolbar=0&navpanes=0&view=FitH" type="application/pdf" title="Figure 3: Completeness Correlation">
+            <div class="figure-caption"><strong>Fig. 3:</strong> Source record completeness score vs. requirement verifiability across 40 empirical records (Spearman rho = 0.143, p = 0.379). <a href="outputs/fig3_RQ3.pdf" target="_blank" style="color: var(--cyan);">Open PDF</a></div>
           </div>
           <div class="figure-card">
-            <img src="{fig4_b64}" alt="Figure 4: Unsupported Claims Rate">
-            <div class="figure-caption"><strong>Fig. 4:</strong> Frequency of unsupported claims added by LLMs across prompt conditions and completeness strata.</div>
+            <embed src="{fig4_b64}#toolbar=0&navpanes=0&view=FitH" type="application/pdf" title="Figure 4: Unsupported Claims Rate">
+            <div class="figure-caption"><strong>Fig. 4:</strong> Frequency of unsupported claims added by LLMs across prompt conditions and completeness strata. <a href="outputs/fig4_RQ4.pdf" target="_blank" style="color: var(--cyan);">Open PDF</a></div>
           </div>
         </div>
       </div>

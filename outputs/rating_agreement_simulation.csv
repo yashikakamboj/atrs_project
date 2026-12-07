@@ -1,0 +1,5 @@
+outcome,n_double_rated,agreement_fraction,cohen_kappa,weights,data_status
+clarity,158,0.9177215189873418,0.9167274791210573,quadratic,synthetic_input_audit
+verifiability,158,0.9177215189873418,0.9161427288315506,quadratic,synthetic_input_audit
+traceability,158,0.9493670886075949,0.938275222189667,quadratic,synthetic_input_audit
+unsupported,158,0.8670886075949367,0.7065275075181319,unweighted,synthetic_input_audit
